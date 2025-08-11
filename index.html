@@ -112,6 +112,12 @@
             border-bottom-color: #500000;
         }
 
+        .nav-item.disabled {
+            opacity: 0.4;
+            cursor: not-allowed;
+            pointer-events: none;
+        }
+
         .screen {
             display: none;
             animation: fadeIn 0.5s ease;
@@ -286,9 +292,7 @@
             border-radius: 12px;
             padding: 25px;
             margin-bottom: 25px;
-            min-height: 400px;
             border: 1px solid #ecf0f1;
-            position: relative;
         }
 
         .map-title {
@@ -297,48 +301,6 @@
             margin-bottom: 20px;
             font-size: 18px;
             font-weight: 600;
-        }
-
-        .node {
-            position: absolute;
-            width: 120px;
-            height: 80px;
-            background: white;
-            border: 2px solid #500000;
-            border-radius: 8px;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-size: 12px;
-            text-align: center;
-            padding: 5px;
-        }
-
-        .node:hover {
-            box-shadow: 0 4px 15px rgba(80,0,0,0.2);
-            transform: scale(1.05);
-        }
-
-        .node.connected {
-            background: #f0f8f0;
-            border-color: #27ae60;
-        }
-
-        .connection-line {
-            position: absolute;
-            height: 2px;
-            background: #27ae60;
-            transform-origin: left center;
-            pointer-events: none;
-            opacity: 0;
-            transition: opacity 0.5s ease;
-        }
-
-        .connection-line.visible {
-            opacity: 1;
         }
 
         .intervention-wizard {
@@ -556,10 +518,11 @@
 
         <div class="content">
             <nav class="module-nav">
-                <button class="nav-item active" onclick="showScreen('intro')">Introduction</button>
-                <button class="nav-item" onclick="showScreen('scenarios')">Scenarios</button>
-                <button class="nav-item" onclick="showScreen('practice')">Practice</button>
-                <button class="nav-item" onclick="showScreen('assessment')">Assessment</button>
+                <button class="nav-item active" onclick="showScreen('intro')" id="introTab">Introduction</button>
+                <button class="nav-item disabled" onclick="showScreen('instructions')" id="instructionsTab">Instructions</button>
+                <button class="nav-item disabled" onclick="showScreen('scenarios')" id="scenariosTab">Scenarios</button>
+                <button class="nav-item disabled" onclick="showScreen('practice')" id="practiceTab">Practice</button>
+                <button class="nav-item disabled" onclick="showScreen('assessment')" id="assessmentTab">Assessment</button>
             </nav>
 
             <!-- Introduction Screen -->
@@ -568,9 +531,125 @@
                     <h2 class="intro-title">Understanding Systemic Resistance</h2>
                     <p class="intro-text">
                         Resistance in organizations isn't just individual pushback—it's often a symptom of deeper systemic issues. 
-                        This tool helps you recognize patterns of resistance across four key areas: Information Gaps, Skill Deficits, 
-                        System Misalignments, and Relationship Issues. Learn to see beyond surface behaviors to identify 
-                        interconnected root causes and design systemic interventions.
+                        This tool helps you recognize patterns of resistance across four key areas and design systemic interventions 
+                        that address root causes rather than just symptoms.
+                    </p>
+                </div>
+
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 25px; margin: 40px 0;">
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #500000;">
+                        <div style="font-size: 32px; margin-bottom: 15px;">💡</div>
+                        <h3 style="color: #500000; margin-bottom: 15px; font-size: 18px;">Information Gaps</h3>
+                        <p style="color: #666; line-height: 1.6;">When people lack the knowledge, training, or communication needed to succeed with new systems or processes.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #500000;">
+                        <div style="font-size: 32px; margin-bottom: 15px;">⚙️</div>
+                        <h3 style="color: #500000; margin-bottom: 15px; font-size: 18px;">Skill Deficits</h3>
+                        <p style="color: #666; line-height: 1.6;">When individuals or teams don't have the technical, interpersonal, or cognitive skills required for new demands.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #500000;">
+                        <div style="font-size: 32px; margin-bottom: 15px;">⏰</div>
+                        <h3 style="color: #500000; margin-bottom: 15px; font-size: 18px;">System Misalignments</h3>
+                        <p style="color: #666; line-height: 1.6;">When organizational structures, policies, or processes don't support the desired changes or behaviors.</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 4px 20px rgba(0,0,0,0.08); border-left: 4px solid #500000;">
+                        <div style="font-size: 32px; margin-bottom: 15px;">🤝</div>
+                        <h3 style="color: #500000; margin-bottom: 15px; font-size: 18px;">Relationship Issues</h3>
+                        <p style="color: #666; line-height: 1.6;">When trust, communication, or collaboration problems create barriers to successful implementation.</p>
+                    </div>
+                </div>
+
+                <div style="background: #f0f8f0; padding: 25px; border-radius: 12px; margin: 30px 0; border-left: 4px solid #27ae60;">
+                    <h3 style="color: #27ae60; margin-bottom: 15px; font-size: 20px;">🎯 Learning Objectives</h3>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <p style="margin-bottom: 8px;"><strong>• Pattern Recognition:</strong> Identify systemic resistance patterns beyond individual behavior</p>
+                            <p style="margin-bottom: 8px;"><strong>• Systems Thinking:</strong> Understand how resistance elements interconnect and reinforce each other</p>
+                        </div>
+                        <div>
+                            <p style="margin-bottom: 8px;"><strong>• Intervention Design:</strong> Create multi-level responses that address root causes</p>
+                            <p><strong>• Assessment Skills:</strong> Measure systemic improvement rather than just compliance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div style="background: #fff5f5; padding: 20px; border-radius: 8px; margin: 25px 0; border-left: 4px solid #e74c3c;">
+                    <h4 style="color: #c0392b; margin-bottom: 10px;">⚠️ Why Surface-Level Solutions Fail</h4>
+                    <p style="color: #555;">Most change initiatives focus on individual compliance and training. However, when resistance stems from systemic issues like misaligned incentives, poor communication structures, or skill gaps, individual-focused solutions often fail and can even increase resistance.</p>
+                </div>
+
+                <div class="action-buttons" style="justify-content: center; margin-top: 40px;">
+                    <button class="btn btn-primary" onclick="completeIntro()" style="font-size: 16px; padding: 15px 30px;">
+                        Continue to Instructions →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Instructions Screen -->
+            <div id="instructions" class="screen">
+                <div class="intro-section">
+                    <h2 class="intro-title">How to Use This Tool</h2>
+                </div>
+                
+                <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px;">
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h3 style="color: #500000; margin-bottom: 15px;">📋 Step 1: Scenario Analysis</h3>
+                        <p style="margin-bottom: 10px;">• Read the surface resistance description carefully</p>
+                        <p style="margin-bottom: 10px;">• <strong>Click on pattern cards</strong> to identify underlying systemic issues</p>
+                        <p style="margin-bottom: 10px;">• Look for interconnections between different resistance patterns</p>
+                        <p>• Select at least 2 patterns to continue</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h3 style="color: #500000; margin-bottom: 15px;">🗺️ Step 2: Systems Mapping</h3>
+                        <p style="margin-bottom: 10px;">• Watch the visual connections appear between selected patterns</p>
+                        <p style="margin-bottom: 10px;">• <strong>Hover over nodes</strong> to see relationships</p>
+                        <p style="margin-bottom: 10px;">• Understand how resistance elements reinforce each other</p>
+                        <p>• Click "Continue to Practice" when ready</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h3 style="color: #500000; margin-bottom: 15px;">⚙️ Step 3: Intervention Design</h3>
+                        <p style="margin-bottom: 10px;">• Work through the 3-step intervention wizard</p>
+                        <p style="margin-bottom: 10px;">• <strong>Click intervention options</strong> to select your approach</p>
+                        <p style="margin-bottom: 10px;">• Consider resource constraints and success metrics</p>
+                        <p>• Complete all steps to see your assessment</p>
+                    </div>
+                    
+                    <div style="background: white; padding: 25px; border-radius: 12px; box-shadow: 0 2px 10px rgba(0,0,0,0.1);">
+                        <h3 style="color: #500000; margin-bottom: 15px;">📊 Step 4: Review Results</h3>
+                        <p style="margin-bottom: 10px;">• See your scores for pattern recognition and systemic thinking</p>
+                        <p style="margin-bottom: 10px;">• Read detailed feedback on your analysis</p>
+                        <p style="margin-bottom: 10px;">• Export your results for reference</p>
+                        <p>• Try different scenarios to practice various situations</p>
+                    </div>
+                </div>
+                
+                <div style="background: #fffce0; padding: 20px; border-radius: 8px; margin: 30px 0; border-left: 4px solid #ffc107;">
+                    <h3 style="color: #8a6914; margin-bottom: 15px;">💡 Key Tips for Success</h3>
+                    <p style="margin-bottom: 8px;">• <strong>Think systemically:</strong> Look for root causes, not just symptoms</p>
+                    <p style="margin-bottom: 8px;">• <strong>Consider interconnections:</strong> How do different resistance factors reinforce each other?</p>
+                    <p style="margin-bottom: 8px;">• <strong>Design multi-level interventions:</strong> Address individual, team, and system factors</p>
+                    <p>• <strong>Focus on relationships:</strong> Many resistance patterns stem from relationship and communication issues</p>
+                </div>
+                
+                <div class="action-buttons" style="justify-content: center;">
+                    <button class="btn btn-primary" onclick="completeInstructions()" style="font-size: 16px; padding: 15px 30px;">
+                        Ready to Start Scenarios →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Scenarios Screen -->
+            <div id="scenarios" class="screen">
+                <div class="intro-section" style="margin-bottom: 30px;">
+                    <h2 class="intro-title">Choose Your Scenario</h2>
+                    <p style="font-size: 16px; color: #666; max-width: 800px; margin: 0 auto;">
+                        Select one of the three scenarios below to begin your systemic resistance analysis. 
+                        Each scenario presents different types of organizational challenges with unique patterns of resistance.
                     </p>
                 </div>
 
@@ -581,6 +660,9 @@
                         <div class="scenario-description">
                             Navigate resistance to new radio system implementation across multiple teams and agencies.
                         </div>
+                        <div style="margin-top: 15px; padding: 8px 16px; background: #500000; color: white; border-radius: 20px; display: inline-block; font-size: 12px; font-weight: 500;">
+                            Start Analysis →
+                        </div>
                     </div>
                     
                     <div class="scenario-card" onclick="selectScenario(2)">
@@ -588,6 +670,9 @@
                         <div class="scenario-title">Inter-Agency Coordination</div>
                         <div class="scenario-description">
                             Address coordination challenges during joint exercises between different emergency agencies.
+                        </div>
+                        <div style="margin-top: 15px; padding: 8px 16px; background: #500000; color: white; border-radius: 20px; display: inline-block; font-size: 12px; font-weight: 500;">
+                            Start Analysis →
                         </div>
                     </div>
                     
@@ -597,13 +682,14 @@
                         <div class="scenario-description">
                             Understand team performance decline following leadership changes and build systemic solutions.
                         </div>
+                        <div style="margin-top: 15px; padding: 8px 16px; background: #500000; color: white; border-radius: 20px; display: inline-block; font-size: 12px; font-weight: 500;">
+                            Start Analysis →
+                        </div>
                     </div>
                 </div>
-            </div>
 
-            <!-- Scenarios Screen -->
-            <div id="scenarios" class="screen">
-                <div class="scenario-detail" id="scenarioDetail">
+                <!-- Scenario Detail Section (Hidden initially, shown after selection) -->
+                <div class="scenario-detail" id="scenarioDetail" style="display: none; margin-top: 40px;">
                     <h2 id="scenarioTitle">Emergency Communication System Implementation</h2>
                     
                     <div class="surface-resistance">
@@ -613,59 +699,67 @@
 
                     <div class="pattern-discovery">
                         <h3>🔍 Identify Underlying System Patterns</h3>
-                        <p>What systemic issues might be creating this resistance? Select all patterns you think are present:</p>
+                        <p><strong>Instructions:</strong> What systemic issues might be creating this resistance? <span style="background: #fff3cd; padding: 3px 8px; border-radius: 4px; font-weight: 500;">Click on the pattern cards below</span> to select all patterns you think are present (select at least 2):</p>
                         
                         <div class="pattern-grid" id="patternGrid">
                             <div class="pattern-item" data-pattern="information" onclick="selectPattern(this)">
                                 <span class="pattern-icon">💡</span>
                                 <div class="pattern-name">Information Gap</div>
                                 <div class="pattern-description">Insufficient training on new features</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="pattern-item" data-pattern="skill" onclick="selectPattern(this)">
                                 <span class="pattern-icon">⚙️</span>
                                 <div class="pattern-name">Skill Deficit</div>
                                 <div class="pattern-description">Technology challenges for some team members</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="pattern-item" data-pattern="system" onclick="selectPattern(this)">
                                 <span class="pattern-icon">⏰</span>
                                 <div class="pattern-name">System Misalignment</div>
                                 <div class="pattern-description">No time allocated for transition practice</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="pattern-item" data-pattern="relationship" onclick="selectPattern(this)">
                                 <span class="pattern-icon">🤝</span>
                                 <div class="pattern-name">Relationship Issue</div>
                                 <div class="pattern-description">Field teams excluded from selection process</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                         </div>
                     </div>
 
                     <div class="systems-map" id="systemsMap">
-                        <h3 class="map-title">Interconnection Mapping</h3>
-                        <div class="node" style="top: 50px; left: 100px;" data-node="information">
-                            <span class="pattern-icon">💡</span>
-                            <span>Information Gap</span>
+                        <h3 class="map-title">Interconnection Analysis</h3>
+                        <p style="text-align: center; margin-bottom: 25px; font-size: 14px; color: #666;">
+                            Understanding how your selected resistance patterns reinforce each other
+                        </p>
+                        
+                        <div id="interconnectionExplanation" style="display: none;">
+                            <div style="background: #f8f9fa; padding: 20px; border-radius: 8px; margin-bottom: 20px;">
+                                <h4 style="color: #500000; margin-bottom: 15px;">🔗 How These Patterns Connect:</h4>
+                                <div id="connectionExplanations"></div>
+                            </div>
+                            
+                            <div style="background: #fff5f5; padding: 15px; border-radius: 8px; border-left: 4px solid #e74c3c;">
+                                <h4 style="color: #c0392b; margin-bottom: 10px;">⚠️ The Reinforcement Cycle</h4>
+                                <p id="reinforcementCycle" style="color: #555; line-height: 1.6;"></p>
+                            </div>
                         </div>
-                        <div class="node" style="top: 50px; right: 100px;" data-node="skill">
-                            <span class="pattern-icon">⚙️</span>
-                            <span>Skill Deficit</span>
-                        </div>
-                        <div class="node" style="bottom: 100px; left: 100px;" data-node="system">
-                            <span class="pattern-icon">⏰</span>
-                            <span>System Misalignment</span>
-                        </div>
-                        <div class="node" style="bottom: 100px; right: 100px;" data-node="relationship">
-                            <span class="pattern-icon">🤝</span>
-                            <span>Relationship Issue</span>
+                        
+                        <div id="noPatternMessage" style="text-align: center; padding: 40px; color: #999;">
+                            <div style="font-size: 48px; margin-bottom: 15px;">🤔</div>
+                            <p>Select at least 2 patterns above to see how they interconnect and reinforce each other.</p>
                         </div>
                     </div>
-                </div>
 
-                <div class="action-buttons">
-                    <button class="btn btn-secondary" onclick="showScreen('intro')">Back</button>
-                    <button class="btn btn-primary" onclick="showScreen('practice')" id="toPracticeBtn" disabled>Continue to Practice</button>
+                    <div class="action-buttons">
+                        <button class="btn btn-secondary" onclick="backToScenarios()">Back to Scenarios</button>
+                        <button class="btn btn-primary" onclick="enablePractice()" id="toPracticeBtn" disabled>Continue to Practice</button>
+                    </div>
                 </div>
             </div>
 
@@ -679,21 +773,27 @@
                         </div>
                         
                         <p>Based on your pattern analysis, design interventions that address multiple system levels:</p>
+                        <p style="background: #f0f8f0; padding: 10px; border-radius: 4px; margin: 10px 0; font-weight: 500; color: #27ae60;">
+                            👆 Click on the intervention level(s) you would recommend:
+                        </p>
                         
                         <div class="intervention-options">
                             <div class="intervention-option" onclick="selectIntervention(this, 'individual')">
                                 <div class="option-title">Individual Level</div>
                                 <div class="option-description">Personal coaching, skill development, one-on-one support</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="intervention-option" onclick="selectIntervention(this, 'team')">
                                 <div class="option-title">Team Level</div>
                                 <div class="option-description">Group training, team meetings, collaborative problem-solving</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="intervention-option" onclick="selectIntervention(this, 'system')">
                                 <div class="option-title">System Level</div>
                                 <div class="option-description">Policy changes, process redesign, structural modifications</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                         </div>
                     </div>
@@ -705,21 +805,27 @@
                         </div>
                         
                         <p>Match your interventions to available resources and constraints:</p>
+                        <p style="background: #f0f8f0; padding: 10px; border-radius: 4px; margin: 10px 0; font-weight: 500; color: #27ae60;">
+                            👆 Click on the resource level that best fits your situation:
+                        </p>
                         
                         <div class="intervention-options">
                             <div class="intervention-option" onclick="selectIntervention(this, 'high-resource')">
                                 <div class="option-title">High Resource Investment</div>
                                 <div class="option-description">Comprehensive training programs, dedicated time, external consultants</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="intervention-option" onclick="selectIntervention(this, 'moderate-resource')">
                                 <div class="option-title">Moderate Resource Investment</div>
                                 <div class="option-description">Internal training, peer mentoring, adjusted schedules</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="intervention-option" onclick="selectIntervention(this, 'low-resource')">
                                 <div class="option-title">Low Resource Investment</div>
                                 <div class="option-description">Self-directed learning, informal support, gradual implementation</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                         </div>
                     </div>
@@ -731,21 +837,27 @@
                         </div>
                         
                         <p>Define how you'll measure systemic improvement:</p>
+                        <p style="background: #f0f8f0; padding: 10px; border-radius: 4px; margin: 10px 0; font-weight: 500; color: #27ae60;">
+                            👆 Click on the measurement approach you would use:
+                        </p>
                         
                         <div class="intervention-options">
                             <div class="intervention-option" onclick="selectIntervention(this, 'behavioral')">
                                 <div class="option-title">Behavioral Indicators</div>
                                 <div class="option-description">Usage rates, compliance levels, performance metrics</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="intervention-option" onclick="selectIntervention(this, 'relational')">
                                 <div class="option-title">Relational Indicators</div>
                                 <div class="option-description">Trust surveys, communication quality, collaboration frequency</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                             
                             <div class="intervention-option" onclick="selectIntervention(this, 'systemic')">
                                 <div class="option-title">Systemic Indicators</div>
                                 <div class="option-description">Process efficiency, error reduction, goal achievement</div>
+                                <div style="margin-top: 8px; font-size: 11px; color: #666; font-style: italic;">Click to select</div>
                             </div>
                         </div>
                     </div>
@@ -808,6 +920,12 @@
         let patternAccuracy = 0;
         let systemicThinking = 0;
         let interventionFit = 0;
+        let completedSections = {
+            intro: false,
+            instructions: false,
+            scenarios: false,
+            practice: false
+        };
 
         const scenarios = {
             1: {
@@ -844,11 +962,16 @@
         };
 
         function showScreen(screenName) {
+            // Check if user is allowed to access this screen
+            if (!canAccessScreen(screenName)) {
+                return;
+            }
+
             // Update navigation
             document.querySelectorAll('.nav-item').forEach(item => {
                 item.classList.remove('active');
             });
-            event.target.classList.add('active');
+            document.getElementById(screenName + 'Tab').classList.add('active');
 
             // Update screens
             document.querySelectorAll('.screen').forEach(screen => {
@@ -858,6 +981,42 @@
 
             currentScreen = screenName;
             updateProgress();
+        }
+
+        function canAccessScreen(screenName) {
+            switch(screenName) {
+                case 'intro':
+                    return true;
+                case 'instructions':
+                    return completedSections.intro;
+                case 'scenarios':
+                    return completedSections.instructions;
+                case 'practice':
+                    return completedSections.scenarios;
+                case 'assessment':
+                    return completedSections.practice;
+                default:
+                    return false;
+            }
+        }
+
+        function enableTab(tabName) {
+            const tab = document.getElementById(tabName + 'Tab');
+            if (tab) {
+                tab.classList.remove('disabled');
+            }
+        }
+
+        function completeIntro() {
+            completedSections.intro = true;
+            enableTab('instructions');
+            showScreen('instructions');
+        }
+
+        function completeInstructions() {
+            completedSections.instructions = true;
+            enableTab('scenarios');
+            showScreen('scenarios');
         }
 
         function selectScenario(scenarioNum) {
@@ -876,7 +1035,23 @@
             // Reset systems map
             resetSystemsMap();
             
-            showScreen('scenarios');
+            // Show scenario detail and hide scenario selection
+            document.querySelector('.scenario-grid').style.display = 'none';
+            document.querySelector('.intro-section').style.display = 'none';
+            document.getElementById('scenarioDetail').style.display = 'block';
+        }
+
+        function backToScenarios() {
+            // Show scenario selection and hide scenario detail
+            document.querySelector('.scenario-grid').style.display = 'grid';
+            document.querySelector('.intro-section').style.display = 'block';
+            document.getElementById('scenarioDetail').style.display = 'none';
+        }
+
+        function enablePractice() {
+            completedSections.scenarios = true;
+            enableTab('practice');
+            showScreen('practice');
         }
 
         function selectPattern(element) {
@@ -907,63 +1082,103 @@
         }
 
         function updateSystemsMap() {
-            const scenario = scenarios[currentScenario];
-            const nodes = document.querySelectorAll('.node');
-            const mapContainer = document.getElementById('systemsMap');
+            const selectedCount = selectedPatterns.length;
+            const interconnectionDiv = document.getElementById('interconnectionExplanation');
+            const noPatternDiv = document.getElementById('noPatternMessage');
+            const explanationsDiv = document.getElementById('connectionExplanations');
+            const reinforcementDiv = document.getElementById('reinforcementCycle');
             
-            // Remove existing connection lines
-            document.querySelectorAll('.connection-line').forEach(line => line.remove());
-            
-            // Update node states
-            nodes.forEach(node => {
-                const pattern = node.dataset.node;
-                if (selectedPatterns.includes(pattern)) {
-                    node.classList.add('connected');
-                } else {
-                    node.classList.remove('connected');
-                }
-            });
-            
-            // Draw connections between selected patterns
-            scenario.connections.forEach(([pattern1, pattern2]) => {
-                if (selectedPatterns.includes(pattern1) && selectedPatterns.includes(pattern2)) {
-                    drawConnection(pattern1, pattern2);
-                }
-            });
+            if (selectedCount >= 2) {
+                noPatternDiv.style.display = 'none';
+                interconnectionDiv.style.display = 'block';
+                
+                // Generate connection explanations
+                const explanations = generateConnectionExplanations(selectedPatterns);
+                explanationsDiv.innerHTML = explanations.join('');
+                
+                // Generate reinforcement cycle explanation
+                const reinforcement = generateReinforcementCycle(selectedPatterns);
+                reinforcementDiv.textContent = reinforcement;
+                
+            } else {
+                noPatternDiv.style.display = 'block';
+                interconnectionDiv.style.display = 'none';
+            }
         }
 
-        function drawConnection(pattern1, pattern2) {
-            const node1 = document.querySelector(`[data-node="${pattern1}"]`);
-            const node2 = document.querySelector(`[data-node="${pattern2}"]`);
-            const mapContainer = document.getElementById('systemsMap');
+        function generateConnectionExplanations(patterns) {
+            const explanations = [];
+            const connections = {
+                'information-skill': '💡➜⚙️ <strong>Information gaps lead to skill deficits:</strong> Without proper training and knowledge, people cannot develop the skills needed to succeed with new systems.',
+                
+                'information-system': '💡➜⏰ <strong>Information gaps reveal system misalignments:</strong> Lack of communication often indicates that organizational systems don\'t support proper knowledge transfer.',
+                
+                'information-relationship': '💡➜🤝 <strong>Information gaps damage relationships:</strong> When people feel "left in the dark," trust erodes and collaboration becomes more difficult.',
+                
+                'skill-system': '⚙️➜⏰ <strong>Skill deficits expose system misalignments:</strong> When people lack necessary skills, it often means the organization hasn\'t allocated time or resources for development.',
+                
+                'skill-relationship': '⚙️➜🤝 <strong>Skill deficits create relationship tensions:</strong> When some team members struggle with new requirements, it can create frustration and blame between colleagues.',
+                
+                'system-relationship': '⏰➜🤝 <strong>System misalignments strain relationships:</strong> When organizational structures don\'t support collaboration, relationships deteriorate and trust breaks down.'
+            };
             
-            const rect1 = node1.getBoundingClientRect();
-            const rect2 = node2.getBoundingClientRect();
-            const mapRect = mapContainer.getBoundingClientRect();
+            // Check all possible pairs
+            for (let i = 0; i < patterns.length; i++) {
+                for (let j = i + 1; j < patterns.length; j++) {
+                    const key1 = `${patterns[i]}-${patterns[j]}`;
+                    const key2 = `${patterns[j]}-${patterns[i]}`;
+                    
+                    if (connections[key1]) {
+                        explanations.push(`<div style="margin-bottom: 12px; padding: 10px; background: white; border-radius: 6px; border-left: 3px solid #500000;">${connections[key1]}</div>`);
+                    } else if (connections[key2]) {
+                        explanations.push(`<div style="margin-bottom: 12px; padding: 10px; background: white; border-radius: 6px; border-left: 3px solid #500000;">${connections[key2]}</div>`);
+                    }
+                }
+            }
             
-            const x1 = rect1.left + rect1.width/2 - mapRect.left;
-            const y1 = rect1.top + rect1.height/2 - mapRect.top;
-            const x2 = rect2.left + rect2.width/2 - mapRect.left;
-            const y2 = rect2.top + rect2.height/2 - mapRect.top;
+            return explanations;
+        }
+
+        function generateReinforcementCycle(patterns) {
+            const cycles = {
+                'information-skill': 'People avoid using new systems because they lack skills, which prevents them from gaining the experience needed to develop those skills.',
+                
+                'information-relationship': 'Poor communication damages trust, making people less likely to ask questions or seek help, which perpetuates information gaps.',
+                
+                'skill-system': 'System pressures prevent skill development time, but without skills, people need even more time to complete tasks, creating more pressure.',
+                
+                'relationship-system': 'System misalignments create relationship tensions, but damaged relationships make it harder to collaborate on fixing systemic issues.',
+                
+                'information-skill-system': 'Information gaps prevent skill development, skill deficits make systems seem harder to use, and system pressures prevent time for proper training - creating a cycle where each problem makes the others worse.',
+                
+                'information-relationship-system': 'Poor information flow damages relationships, relationship problems prevent collaborative problem-solving, and systemic issues continue to create information bottlenecks.',
+                
+                'all-four': 'All four patterns create a complex reinforcement cycle: Information gaps prevent skill development, skill deficits make people avoid new systems, system pressures damage relationships, and relationship problems prevent the collaborative communication needed to address systemic issues.'
+            };
             
-            const length = Math.sqrt(Math.pow(x2 - x1, 2) + Math.pow(y2 - y1, 2));
-            const angle = Math.atan2(y2 - y1, x2 - x1) * 180 / Math.PI;
+            // Determine which cycle explanation to use
+            const sortedPatterns = [...patterns].sort().join('-');
             
-            const line = document.createElement('div');
-            line.className = 'connection-line visible';
-            line.style.left = x1 + 'px';
-            line.style.top = y1 + 'px';
-            line.style.width = length + 'px';
-            line.style.transform = `rotate(${angle}deg)`;
-            
-            mapContainer.appendChild(line);
+            if (patterns.length >= 4) {
+                return cycles['all-four'];
+            } else if (patterns.length === 3) {
+                if (patterns.includes('information') && patterns.includes('skill') && patterns.includes('system')) {
+                    return cycles['information-skill-system'];
+                } else if (patterns.includes('information') && patterns.includes('relationship') && patterns.includes('system')) {
+                    return cycles['information-relationship-system'];
+                } else {
+                    return 'These three patterns create a complex reinforcement cycle where addressing one issue alone is unlikely to succeed - systemic interventions must tackle multiple root causes simultaneously.';
+                }
+            } else {
+                // Two patterns
+                const key = patterns.sort().join('-');
+                return cycles[key] || 'These patterns reinforce each other, making individual solutions less effective than systemic approaches that address both issues simultaneously.';
+            }
         }
 
         function resetSystemsMap() {
-            document.querySelectorAll('.node').forEach(node => {
-                node.classList.remove('connected');
-            });
-            document.querySelectorAll('.connection-line').forEach(line => line.remove());
+            document.getElementById('noPatternMessage').style.display = 'block';
+            document.getElementById('interconnectionExplanation').style.display = 'none';
         }
 
         function selectIntervention(element, intervention) {
@@ -991,7 +1206,9 @@
                     document.getElementById('nextStepBtn').textContent = 'Complete Assessment';
                 }
             } else {
+                completedSections.practice = true;
                 calculateScores();
+                enableTab('assessment');
                 showScreen('assessment');
             }
         }
@@ -1040,7 +1257,8 @@
         function updateProgress() {
             let progress = 0;
             switch(currentScreen) {
-                case 'intro': progress = 10; break;
+                case 'intro': progress = 5; break;
+                case 'instructions': progress = 10; break;
                 case 'scenarios': progress = 35; break;
                 case 'practice': progress = 70; break;
                 case 'assessment': progress = 100; break;
@@ -1057,6 +1275,21 @@
             selectedPatterns = [];
             selectedInterventions = [];
             
+            // Reset completion states
+            completedSections = {
+                intro: false,
+                instructions: false,
+                scenarios: false,
+                practice: false
+            };
+            
+            // Reset navigation tabs
+            document.querySelectorAll('.nav-item').forEach((item, index) => {
+                if (index > 0) {
+                    item.classList.add('disabled');
+                }
+            });
+            
             // Reset all states
             document.querySelectorAll('.pattern-item').forEach(item => {
                 item.classList.remove('selected', 'incorrect');
@@ -1068,6 +1301,11 @@
             document.querySelectorAll('.wizard-step').forEach((step, index) => {
                 step.classList.toggle('active', index === 0);
             });
+            
+            // Reset scenario screen
+            document.querySelector('.scenario-grid').style.display = 'grid';
+            document.querySelector('.intro-section').style.display = 'block';
+            document.getElementById('scenarioDetail').style.display = 'none';
             
             showScreen('intro');
         }
